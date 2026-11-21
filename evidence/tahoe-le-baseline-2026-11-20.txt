@@ -1,0 +1,13 @@
+# Baseline before the SupportsMultipleAdvertising override. macOS 26.7.3 (25G342), boot of 2026-11-20 03:23 (PST).
+# bluetoothd advertiser startup lines only.
+
+2026-11-20 03:23:51.689 Df bluetoothd[159:2d4] [com.apple.bluetooth:Server.Core] MUC - enhancedFilterAcceptListSupported? 0 chipset 0x1, 306
+2026-11-20 03:23:51.689 Df bluetoothd[159:2d4] [com.apple.bluetooth:Server.Core] MUC - enhancedFilterAcceptListSupported enabled? 0
+2026-11-20 03:23:52.366 Df bluetoothd[159:896] [com.apple.bluetooth:Server.Core] enableBTSpecAdvertisingSets=0 enableExtendedAdvertising=0 enableExtendedScanning=0 enableExtendedScanHCI=0 maxAdvHandles=4 enableEnhancedConnectionsV2=0
+2026-11-20 03:23:52.412 Df bluetoothd[159:896] [com.apple.bluetooth:Stack.UNKNOWN] Found external Bluetooth dongle -- setting chipset to THIRD_PARTY_DONGLE
+2026-11-20 03:23:52.703 Df bluetoothd[159:896] [com.apple.bluetooth:Server.Core] MUC - enhancedFilterAcceptListSupported? 0 chipset 0x0, 306
+2026-11-20 03:23:52.703 Df bluetoothd[159:896] [com.apple.bluetooth:Server.Core] MUC - enhancedFilterAcceptListSupported enabled? 0
+2026-11-20 03:23:52.712 E  bluetoothd[159:896] [com.apple.bluetooth:Stack.LE] LE_InitMultipleAdvertising failed with status  STATUS 152 (status=65535)
+2026-11-20 03:23:52.712 Df bluetoothd[159:896] [com.apple.bluetooth:Server.LE.Advertise] 
+LeBroadcaster.mm::stackDidStart() -- status != OI_OK -- status = 0x0098 -- Monkey ****
+2026-11-20 03:23:52.721 E  bluetoothd[159:896] [com.apple.bluetooth:Stack.VSC] Invalid chipset 0

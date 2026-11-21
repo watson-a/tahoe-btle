@@ -1,0 +1,28 @@
+# After: sudo defaults write /Library/Preferences/com.apple.MobileBluetooth.debug LE -dict-add SupportsMultipleAdvertising -bool NO; sudo pkill -x bluetoothd
+# macOS 26.7.3 (25G342), bluetoothd restarted 2026-11-20 05:39:46 (PST), no reboot. Advertiser lines only.
+
+2026-11-20 05:39:46.101 Df bluetoothd[4589:10eee] [com.apple.bluetooth:Server.Core] Warning: Overriding Multiple Advertising support - disabled
+2026-11-20 05:39:46.212 Df bluetoothd[4589:10eee] [com.apple.bluetooth:Server.LE.Advertise] Using a single advertising instance
+2026-11-20 05:39:46.223 Df bluetoothd[4589:10efb] [com.apple.bluetooth:Server.Core] enableBTSpecAdvertisingSets=0 enableExtendedAdvertising=0 enableExtendedScanning=0 enableExtendedScanHCI=0 maxAdvHandles=4 enableEnhancedConnectionsV2=0
+2026-11-20 05:39:46.243 Df bluetoothd[4589:10efb] [com.apple.bluetooth:Stack.UNKNOWN] Found external Bluetooth dongle -- setting chipset to THIRD_PARTY_DONGLE
+2026-11-20 05:39:46.398 Df bluetoothd[4589:10efb] [com.apple.bluetooth:Server.LE.Advertise] Advertising state change:  Idle(0) --> Idle(0) stack:OFF
+2026-11-20 05:39:46.398 Df bluetoothd[4589:10efb] [com.apple.bluetooth:Server.LE.Advertise] 
+LeBroadcaster.mm::stackDidStart() -- status = OI_OK -- Monkey ****
+2026-11-20 05:39:46.408 E  bluetoothd[4589:10efb] [com.apple.bluetooth:Stack.VSC] Invalid chipset 0
+2026-11-20 05:39:46.539 E  bluetoothd[4589:10f32] [com.apple.bluetooth:Server.LE.Advertise] Failed to start advertising with result 101
+2026-11-20 05:39:46.545 Df bluetoothd[4589:10f2d] [com.apple.bluetooth:Server.LE.Advertise] Advertising state change:  Idle(0) --> Starting(1) stack:ON
+2026-11-20 05:39:46.560 Df bluetoothd[4589:10ef9] [com.apple.bluetooth:Server.LE.Advertise] Advertising state change:  Starting(1) --> Advertising(2) stack:ON
+2026-11-20 05:39:48.546 Df bluetoothd[4589:10f32] [com.apple.bluetooth:Server.LE.Advertise] Advertising state change:  Advertising(2) --> Stopping(3) stack:ON
+2026-11-20 05:39:48.547 Df bluetoothd[4589:10ef9] [com.apple.bluetooth:Server.LE.Advertise] Advertising state change:  Stopping(3) --> Idle(0) stack:ON
+2026-11-20 05:39:48.548 Df bluetoothd[4589:10ef9] [com.apple.bluetooth:Server.LE.Advertise] Advertising state change:  Idle(0) --> Starting(1) stack:ON
+2026-11-20 05:39:48.562 Df bluetoothd[4589:10efb] [com.apple.bluetooth:Server.LE.Advertise] Advertising state change:  Starting(1) --> Advertising(2) stack:ON
+2026-11-20 05:40:08.481 Df bluetoothd[4589:10f30] [com.apple.bluetooth:Server.LE.Advertise] Advertising state change:  Advertising(2) --> Stopping(3) stack:ON
+2026-11-20 05:40:08.483 Df bluetoothd[4589:10f2f] [com.apple.bluetooth:Server.LE.Advertise] Advertising state change:  Stopping(3) --> Idle(0) stack:ON
+2026-11-20 05:40:08.483 Df bluetoothd[4589:10f2f] [com.apple.bluetooth:Server.LE.Advertise] Advertising state change:  Idle(0) --> Starting(1) stack:ON
+2026-11-20 05:40:08.488 Df bluetoothd[4589:10f2f] [com.apple.bluetooth:Server.LE.Advertise] Advertising state change:  Starting(1) --> Advertising(2) stack:ON
+2026-11-20 05:41:43.479 Df bluetoothd[4589:10ef9] [com.apple.bluetooth:Server.LE.Advertise] Advertising state change:  Advertising(2) --> Stopping(3) stack:ON
+2026-11-20 05:41:43.480 Df bluetoothd[4589:10f30] [com.apple.bluetooth:Server.LE.Advertise] Advertising state change:  Stopping(3) --> Idle(0) stack:ON
+2026-11-20 05:41:43.480 Df bluetoothd[4589:10f30] [com.apple.bluetooth:Server.LE.Advertise] Advertising state change:  Idle(0) --> Starting(1) stack:ON
+2026-11-20 05:41:43.496 Df bluetoothd[4589:10efc] [com.apple.bluetooth:Server.LE.Advertise] Advertising state change:  Starting(1) --> Advertising(2) stack:ON
+2026-11-20 05:41:45.480 Df bluetoothd[4589:11062] [com.apple.bluetooth:Server.LE.Advertise] Advertising state change:  Advertising(2) --> Stopping(3) stack:ON
+2026-11-20 05:41:45.481 Df bluetoothd[4589:10f30] [com.apple.bluetooth:Server.LE.Advertise] Advertising state change:  Stopping(3) --> Idle(0) stack:ON

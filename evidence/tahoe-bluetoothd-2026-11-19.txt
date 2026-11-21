@@ -1,0 +1,57 @@
+# bluetoothd and sharingd excerpts, macOS 26.7.3 (25G342), Intel AC 3168 Bluetooth (USB 8087:0aa7)
+# Clock is PST. Boot 1 at 2026-11-19 15:16, boot 2 at 15:51. Lines naming paired devices removed.
+
+## Boot 1: bluetoothd startup
+2026-11-19 15:17:21.043 Df bluetoothd[158:80e] [com.apple.bluetooth:Server.Core] Stack: STACK_OFF/StackStopped -> STACK_BUSY/StackStopped
+2026-11-19 15:17:21.046 Df bluetoothd[158:80e] [com.apple.bluetooth:Server.Core] support for Extended Advertising is disabled
+2026-11-19 15:17:21.051 Df bluetoothd[158:80e] [com.apple.bluetooth:Server.Core] enableBTSpecAdvertisingSets=0 enableExtendedAdvertising=0 enableExtendedScanning=0 enableExtendedScanHCI=0 maxAdvHandles=4 enableEnhancedConnectionsV2=0
+2026-11-19 15:17:21.133 E  bluetoothd[158:83a] [com.apple.bluetooth:Stack.HCI] OI_HCICMD_ReadLocalVersionInformation failed:  STATUS 408, but we move forward (status=65535)
+2026-11-19 15:17:21.137 Df bluetoothd[158:83a] [com.apple.bluetooth:Stack.HCI]  command supported mask is: FF FF FB 03 CC FF EF FF FF 3F FF 9F F3 0F E8 FE 3F F7 8F FF 1C 00 04 00 61 F7 FF BF 7F 38 00 00 FE F0 FF 0F 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+2026-11-19 15:17:21.141 Df bluetoothd[158:83a] [com.apple.bluetooth:Stack.HCI]  Extended features, max 2, pageNumber 2: 00 03 00 00 00 00 00 00
+2026-11-19 15:17:21.142 Df bluetoothd[158:83a] [com.apple.bluetooth:Stack.HCI]  LE local supported features FF 00 00 00 00 00 00 00
+2026-11-19 15:17:21.183 Df bluetoothd[158:80f] [com.apple.bluetooth:CBDaemonServer] BLEAdvertising: no -> yes
+2026-11-19 15:17:21.222 Df bluetoothd[158:80e] [com.apple.bluetooth:Server.Core] Stack: STACK_BUSY/StackStopped -> STACK_READY/StackStopped
+2026-11-19 15:17:21.224 Df bluetoothd[158:80e] [com.apple.bluetooth:Server.Core] Stack: STACK_READY/StackStopped -> STACK_READY/StackStarted
+2026-11-19 15:17:21.444 Df bluetoothd[158:80e] [com.apple.bluetooth:Server.LE.Advertise] Advertising state change:  Idle(0) --> Idle(0) stack:OFF
+2026-11-19 15:17:21.448 Df bluetoothd[158:80e] [com.apple.bluetooth:Server.LE.Advertise] 
+LeBroadcaster.mm::stackDidStart() -- status != OI_OK -- status = 0x0098 -- Monkey ****
+2026-11-19 15:17:21.448 Df bluetoothd[158:80e] [com.apple.bluetooth:Server.LE.Advertise] Reading Legacy controller LE Advertising TX Power
+2026-11-19 15:17:21.448 Df bluetoothd[158:80e] [com.apple.bluetooth:Server.LE.Advertise] Secondary non-connectable advertising instance is: disabled
+
+## Boot 1: typical advertising requests afterwards
+2026-11-19 15:18:11.111 Df bluetoothd[158:b83] [com.apple.bluetooth:Server.LE.Advertise] Received 'start advertising' request from session "CBStackAdvertiserCA-0x8CDF0004", with manufacturer data [ 07 FF 4C 00 10 02 0B 00 ], interval 1B0, no namefor client: { com.apple.sharingd, }
+2026-11-19 15:18:11.112 Df bluetoothd[158:b83] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+2026-11-19 15:18:11.118 Df bluetoothd[158:bf4] [com.apple.bluetooth:Server.LE.Advertise] Received 'stop advertising' request from session "CBStackAdvertiserCA-0x8CDF0004"
+2026-11-19 15:18:11.118 Df bluetoothd[158:bf4] [com.apple.bluetooth:Server.LE.Advertise] Stack is not started, updateAdvertisement returning
+2026-11-19 15:18:11.119 Df bluetoothd[158:b83] [com.apple.bluetooth:Server.LE.Advertise] Received 'start advertising' request from session "CBStackAdvertiserCA-0x8CDF0004", with manufacturer data [ 07 FF 4C 00 10 02 0B 00 ], interval 30, no namefor client: { com.apple.sharingd, }
+2026-11-19 15:18:11.119 Df bluetoothd[158:b83] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+2026-11-19 15:18:11.119 Df bluetoothd[158:10c1] [com.apple.bluetooth:Server.LE.Advertise] Received 'stop advertising' request from session "CBStackAdvertiserCA-0x8CDF0004"
+2026-11-19 15:18:11.120 Df bluetoothd[158:10c1] [com.apple.bluetooth:Server.LE.Advertise] Stack is not started, updateAdvertisement returning
+
+## Boot 2: bluetoothd startup (same failure)
+2026-11-19 15:51:40.054 Df bluetoothd[159:82a] [com.apple.bluetooth:Server.Core] Stack: STACK_OFF/StackStopped -> STACK_BUSY/StackStopped
+2026-11-19 15:51:40.134 E  bluetoothd[159:867] [com.apple.bluetooth:Stack.HCI] OI_HCICMD_ReadLocalVersionInformation failed:  STATUS 408, but we move forward (status=65535)
+2026-11-19 15:51:40.138 Df bluetoothd[159:867] [com.apple.bluetooth:Stack.HCI]  command supported mask is: FF FF FB 03 CC FF EF FF FF 3F FF 9F F3 0F E8 FE 3F F7 8F FF 1C 00 04 00 61 F7 FF BF 7F 38 00 00 FE F0 FF 0F 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+2026-11-19 15:51:40.142 Df bluetoothd[159:867] [com.apple.bluetooth:Stack.HCI]  Extended features, max 2, pageNumber 2: 00 03 00 00 00 00 00 00
+2026-11-19 15:51:40.143 Df bluetoothd[159:867] [com.apple.bluetooth:Stack.HCI]  LE local supported features FF 00 00 00 00 00 00 00
+2026-11-19 15:51:40.279 Df bluetoothd[159:82a] [com.apple.bluetooth:Server.Core] Stack: STACK_BUSY/StackStopped -> STACK_READY/StackStopped
+2026-11-19 15:51:40.283 Df bluetoothd[159:82a] [com.apple.bluetooth:Server.Core] Stack: STACK_READY/StackStopped -> STACK_READY/StackStarted
+2026-11-19 15:51:40.505 Df bluetoothd[159:82a] [com.apple.bluetooth:Server.LE.Advertise] Advertising state change:  Idle(0) --> Idle(0) stack:OFF
+2026-11-19 15:51:40.506 Df bluetoothd[159:82a] [com.apple.bluetooth:Server.LE.Advertise] 
+LeBroadcaster.mm::stackDidStart() -- status != OI_OK -- status = 0x0098 -- Monkey ****
+2026-11-19 15:51:40.506 Df bluetoothd[159:82a] [com.apple.bluetooth:Server.LE.Advertise] Reading Legacy controller LE Advertising TX Power
+2026-11-19 15:51:40.506 Df bluetoothd[159:82a] [com.apple.bluetooth:Server.LE.Advertise] Secondary non-connectable advertising instance is: disabled
+
+## Boot 2: failed Mac -> iPhone send (sharingd)
+2026-11-19 15:56:42.059 Df sharingd[495:2699] [com.apple.sharing:AirDrop.AC2DCD35] Send StateMachine START <private> {initialEndpoints: <private>}
+2026-11-19 15:56:42.077 Df sharingd[495:26e5] [com.apple.sharing:AirDrop.AC2DCD35] Send StateMachine UserSafety SKIP {userSafetyMode: <private>}
+2026-11-19 15:56:42.079 Df sharingd[495:26e5] [com.apple.sharing:AirDrop.AC2DCD35] Send StateMachine ASK START
+2026-11-19 15:56:42.085 Df sharingd[495:26e6] [com.apple.sharing:AirDropNW] Sending HELLO request
+2026-11-19 15:56:54.409 Df sharingd[495:26e5] [com.apple.sharing:AirDropNW.Discovery] Ask failed Error Domain=Sharing.SFAirDropSend.Failure Code=7 - waiting for other asks if appropriate
+2026-11-19 15:56:58.058 Df sharingd[495:2699] [com.apple.sharing:AirDropNW] Waiting for transfer connection <private> Error Domain=Network.NWError Code=-65553 UserInfo={NSDescription=<private>}
+2026-11-19 15:56:58.063 Df sharingd[495:2769] [com.apple.sharing:AirDropNW] Sending ASK request
+2026-11-19 15:57:13.073 Df sharingd[495:2769] [com.apple.sharing:AirDropNW] Waiting for transfer connection <private> Error Domain=Network.NWError Code=-65553 UserInfo={NSDescription=<private>}
+2026-11-19 15:57:13.073 Df sharingd[495:2699] [com.apple.sharing:AirDropNW.Discovery] Resolve failed - waiting for other asks if appropriate and attempting fallback
+2026-11-19 15:58:00.823 Df sharingd[495:285e] [com.apple.sharing:AirDropNW.Discovery] Fatal Ask failure <private>
+2026-11-19 15:58:06.040 Df sharingd[495:29be] [com.apple.sharing:AirDrop.AC2DCD35] Send StateMachine Linger END
+2026-11-19 15:58:06.041 Df sharingd[495:29be] [com.apple.sharing:AirDrop.AC2DCD35] Send StateMachine END <private>

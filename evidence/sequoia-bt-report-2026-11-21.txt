@@ -1,0 +1,381 @@
+Sequoia bluetoothd report
+Generated: 2026-11-21 04:20:56 PST on macOS 15.8.3 (24H241), booted from internal EFI
+Source: /usr/bin/log show --last boot --style compact --predicate 'process == "bluetoothd"' (60249 lines)
+Nothing on the system was changed.
+
+== Summary ==
+- stackDidStart reports status 0x0098 (not OI_OK), right after LE_InitMultipleAdvertising fails with STATUS 152.
+- No 'single advertising' line and no 'Overriding Multiple' line.
+- Only one 'Advertising state change' line this boot: Idle(0) --> Idle(0) stack:OFF.
+- 72 'Stack is not ready' lines, from 03:25:47 to 04:19:44 (the stack never became ready for LE advertising).
+- Chipset order: MUC 'chipset 0x1' (03:24:35.340) -> 'setting chipset to THIRD_PARTY_DONGLE' (03:24:35.866) -> MUC 'chipset 0x0' (03:24:36.127). Same 0x1-before-0x0 order as Tahoe.
+- Per HANDOFF.md: status 0x0098 means Sequoia never advertised either, so its AirDrop sends work without LE advertising.
+- /Library/Preferences/com.apple.MobileBluetooth.debug.plist is missing.
+- The Finder AirDrop send to the iPhone succeeded (04:21:27 -> 04:21:30) while bluetoothd still refused every advertising request.
+- No matched line names a paired device or an address, so none were removed.
+
+== Match counts ==
+setting chipset                1
+MUC - enhancedFilter           4
+LE_InitMultiple                1
+stackDidStart() --             1
+single advertising             0
+Overriding Multiple            0
+Invalid chipset                2
+enableBTSpecAdvertisingSets    1
+Stack is not ready             72
+Advertising state change       1
+
+== Matching lines, in log order ==
+(The stackDidStart message starts with a newline, so it shows as an empty header line followed by the message line.)
+2026-11-21 03:24:35.340 Df bluetoothd[157:2bb] [com.apple.bluetooth:Server.Core] MUC - enhancedFilterAcceptListSupported? 0 chipset 0x1, 284
+2026-11-21 03:24:35.340 Df bluetoothd[157:2bb] [com.apple.bluetooth:Server.Core] MUC - enhancedFilterAcceptListSupported enabled? 0
+2026-11-21 03:24:35.837 Df bluetoothd[157:807] [com.apple.bluetooth:Server.Core] enableBTSpecAdvertisingSets=0 enableExtendedAdvertising=0 enableExtendedScanning=0 enableExtendedScanHCI=0 maxAdvHandles=4 enableEnhancedConnectionsV2=0
+2026-11-21 03:24:35.866 Df bluetoothd[157:807] [com.apple.bluetooth:Stack.UNKNOWN] Found external Bluetooth dongle -- setting chipset to THIRD_PARTY_DONGLE
+2026-11-21 03:24:35.996 E  bluetoothd[157:807] [com.apple.bluetooth:Stack.VSC] Invalid chipset 0 for Advanced Sniff Mode Change Registration
+2026-11-21 03:24:36.127 Df bluetoothd[157:807] [com.apple.bluetooth:Server.Core] MUC - enhancedFilterAcceptListSupported? 0 chipset 0x0, 284
+2026-11-21 03:24:36.127 Df bluetoothd[157:807] [com.apple.bluetooth:Server.Core] MUC - enhancedFilterAcceptListSupported enabled? 0
+2026-11-21 03:24:36.162 E  bluetoothd[157:807] [com.apple.bluetooth:Stack.LE] LE_InitMultipleAdvertising failed with status  STATUS 152 (status=65535)
+2026-11-21 03:24:36.163 Df bluetoothd[157:807] [com.apple.bluetooth:Server.LE.Advertise] 
+LeBroadcaster.mm::stackDidStart() -- status != OI_OK -- status = 0x0098 -- Monkey ****
+2026-11-21 03:24:36.190 E  bluetoothd[157:807] [com.apple.bluetooth:Stack.VSC] Invalid chipset 0
+2026-11-21 03:25:47.637 Df bluetoothd[157:b6e] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+2026-11-21 03:25:47.651 Df bluetoothd[157:11fa] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+2026-11-21 03:25:47.651 Df bluetoothd[157:11fa] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+2026-11-21 03:25:48.795 Df bluetoothd[157:1244] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+2026-11-21 03:25:48.799 Df bluetoothd[157:b6e] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+2026-11-21 03:25:48.911 Df bluetoothd[157:b6e] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+2026-11-21 03:25:48.912 Df bluetoothd[157:b6e] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+2026-11-21 03:25:51.252 Df bluetoothd[157:b6e] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+2026-11-21 03:25:51.254 Df bluetoothd[157:1221] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+2026-11-21 03:25:52.650 Df bluetoothd[157:1221] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+2026-11-21 03:25:52.650 Df bluetoothd[157:1221] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+2026-11-21 03:25:52.651 Df bluetoothd[157:1221] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+2026-11-21 03:25:52.651 Df bluetoothd[157:1221] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+2026-11-21 03:26:03.903 Df bluetoothd[157:c04] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+2026-11-21 03:26:03.904 Df bluetoothd[157:1244] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+2026-11-21 03:26:03.904 Df bluetoothd[157:126b] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+2026-11-21 03:26:03.905 Df bluetoothd[157:c04] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+2026-11-21 03:26:03.906 Df bluetoothd[157:136d] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+2026-11-21 03:26:03.906 Df bluetoothd[157:c04] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+2026-11-21 03:26:09.896 Df bluetoothd[157:1245] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+2026-11-21 03:51:37.667 Df bluetoothd[157:4562] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+2026-11-21 03:58:30.239 Df bluetoothd[157:4941] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+2026-11-21 03:58:31.220 Df bluetoothd[157:388a] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+2026-11-21 03:58:33.222 Df bluetoothd[157:388a] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+2026-11-21 03:59:41.382 Df bluetoothd[157:5a40] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+2026-11-21 03:59:42.357 Df bluetoothd[157:5a40] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+2026-11-21 03:59:44.361 Df bluetoothd[157:388a] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+2026-11-21 04:00:32.180 Df bluetoothd[157:5a40] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+2026-11-21 04:00:34.182 Df bluetoothd[157:388a] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+2026-11-21 04:00:42.184 Df bluetoothd[157:5a40] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+2026-11-21 04:00:44.186 Df bluetoothd[157:4941] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+2026-11-21 04:00:44.187 Df bluetoothd[157:4562] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+2026-11-21 04:01:16.578 Df bluetoothd[157:5a40] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+2026-11-21 04:01:18.579 Df bluetoothd[157:4562] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+2026-11-21 04:01:43.050 Df bluetoothd[157:5a40] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+2026-11-21 04:01:45.051 Df bluetoothd[157:4941] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+2026-11-21 04:01:55.249 Df bluetoothd[157:618a] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+2026-11-21 04:01:57.249 Df bluetoothd[157:5a40] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+2026-11-21 04:03:55.695 Df bluetoothd[157:5a40] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+2026-11-21 04:03:57.696 Df bluetoothd[157:6331] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+2026-11-21 04:04:05.742 Df bluetoothd[157:6379] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+2026-11-21 04:04:07.744 Df bluetoothd[157:65fd] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+2026-11-21 04:04:07.746 Df bluetoothd[157:6331] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+2026-11-21 04:05:45.020 Df bluetoothd[157:5a40] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+2026-11-21 04:05:47.021 Df bluetoothd[157:5fbf] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+2026-11-21 04:07:45.083 Df bluetoothd[157:6927] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+2026-11-21 04:07:47.083 Df bluetoothd[157:6e0c] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+2026-11-21 04:07:55.099 Df bluetoothd[157:6e0c] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+2026-11-21 04:07:57.101 Df bluetoothd[157:6e0c] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+2026-11-21 04:07:57.101 Df bluetoothd[157:6e0c] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+2026-11-21 04:15:15.606 Df bluetoothd[157:76f9] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+2026-11-21 04:15:17.607 Df bluetoothd[157:76f9] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+2026-11-21 04:16:12.729 Df bluetoothd[157:76c1] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+2026-11-21 04:16:13.672 Df bluetoothd[157:76c1] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+2026-11-21 04:16:15.674 Df bluetoothd[157:77e9] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+2026-11-21 04:17:15.755 Df bluetoothd[157:7aa5] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+2026-11-21 04:17:17.757 Df bluetoothd[157:76fa] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+2026-11-21 04:17:25.793 Df bluetoothd[157:7aa5] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+2026-11-21 04:17:27.796 Df bluetoothd[157:7aa5] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+2026-11-21 04:17:27.796 Df bluetoothd[157:7aa5] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+2026-11-21 04:18:05.360 Df bluetoothd[157:76fa] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+2026-11-21 04:18:07.362 Df bluetoothd[157:78b1] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+2026-11-21 04:19:04.200 Df bluetoothd[157:76fa] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+2026-11-21 04:19:06.202 Df bluetoothd[157:7c93] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+2026-11-21 04:19:23.801 Df bluetoothd[157:78b1] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+2026-11-21 04:19:23.802 Df bluetoothd[157:78b1] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+2026-11-21 04:19:42.226 Df bluetoothd[157:76fa] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+2026-11-21 04:19:42.229 Df bluetoothd[157:76fa] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+2026-11-21 04:19:42.229 Df bluetoothd[157:76fa] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+2026-11-21 04:19:44.228 Df bluetoothd[157:80a2] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+2026-11-21 04:19:44.501 Df bluetoothd[157:8036] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+2026-11-21 04:19:44.501 Df bluetoothd[157:8036] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+
+== First 10 'Advertising state change' lines (only 1 this boot) ==
+2026-11-21 03:24:36.134 Df bluetoothd[157:807] [com.apple.bluetooth:Server.LE.Advertise] Advertising state change:  Idle(0) --> Idle(0) stack:OFF
+
+== plutil -p /Library/Preferences/com.apple.MobileBluetooth.debug.plist ==
+/Library/Preferences/com.apple.MobileBluetooth.debug.plist: file does not exist or is not readable or is not a regular file (Error Domain=NSCocoaErrorDomain Code=260 "The file “com.apple.MobileBluetooth.debug.plist” couldn’t be opened because there is no such file." UserInfo={NSFilePath=/Library/Preferences/com.apple.MobileBluetooth.debug.plist, NSURL=file:///Library/Preferences/com.apple.MobileBluetooth.debug.plist, NSUnderlyingError=0x600002ab48a0 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}})
+(File is missing.)
+
+== sharingd: Finder AirDrop send to iPhone ==
+Source: /usr/bin/log show --last 10m --style compact --predicate 'process == "sharingd"' | grep -E 'Send StateMachine|AirDropNW' (237 lines)
+Collected 2026-11-21 ~04:22, after one Finder AirDrop send to the iPhone.
+Device names and addresses are redacted as <private> by the system; none appear in these lines.
+
+Result: the send SUCCEEDED.
+- 04:21:27.102 Send StateMachine START
+- 04:21:27.133 Sending HELLO request -> 04:21:29.491 Received HELLO response
+- 04:21:29.912 Send StateMachine ASK END -> UPLOAD START
+- 04:21:30.878 Send StateMachine UPLOAD END
+- 04:21:30.881 Send StateMachine END (no error lines in the send path; the only E lines are IDS "Pseudonym" notices)
+- The iPhone was found through the Bonjour/application-service browsers ("Endpoint discovered" at 04:21:21.475).
+- sharingd logs "Started advertising" (AirDropNW.BLE) at 04:21:21.531 and 04:21:43.533, but bluetoothd answers each one
+  at the same instant with "Stack is not started, updateAdvertisement returning" / "Stack is not ready, waiting for the
+  stack to start". So on Sequoia the Mac sends AirDrop with no LE advertising at all.
+
+Matching bluetoothd lines at the same moments (for reference):
+2026-11-21 04:21:21.531 Df bluetoothd[157:81b2] [com.apple.bluetooth:Server.LE.Advertise] Stack is not started, updateAdvertisement returning
+2026-11-21 04:21:21.532 Df bluetoothd[157:83d1] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+2026-11-21 04:21:43.534 Df bluetoothd[157:81b2] [com.apple.bluetooth:Server.LE.Advertise] Stack is not started, updateAdvertisement returning
+2026-11-21 04:21:43.534 Df bluetoothd[157:83d1] [com.apple.bluetooth:Server.LE.Advertise] Stack is not ready, waiting for the stack to start
+
+sharingd lines:
+2026-11-21 04:19:44.405 Df sharingd[543:80a0] [com.apple.sharing:AirDropNW] New AirDrop Client <private>
+2026-11-21 04:19:44.436 Df sharingd[543:1023] [com.apple.sharing:AirDropNW] AirDrop browse start handler called
+2026-11-21 04:19:44.437 Df sharingd[543:1023] [com.apple.sharing:AirDropNW] Created AirDrop agent client <private>
+2026-11-21 04:19:44.437 Df sharingd[543:80a0] [com.apple.sharing:AirDropNW.Discovery] Adding AirDrop browse client <private> for session <private>
+2026-11-21 04:19:44.437 Df sharingd[543:80a0] [com.apple.sharing:AirDropNW.Discovery] Starting application service browser
+2026-11-21 04:19:44.439 Df sharingd[543:80e3] [com.apple.sharing:AirDropNW.Discovery.AppService] AirDrop application service browser ready
+2026-11-21 04:19:44.447 Df sharingd[543:80a0] [com.apple.sharing:AirDropNW.Discovery] Starting bonjour browser
+2026-11-21 04:19:44.447 Df sharingd[543:80e3] [com.apple.sharing:AirDropNW] New AirDrop Client <private>
+2026-11-21 04:19:44.456 Df sharingd[543:802f] [com.apple.sharing:AirDropNW.Discovery.Bonjour] AirDrop bonjour browser ready
+2026-11-21 04:19:44.456 Df sharingd[543:80a0] [com.apple.sharing:AirDropNW.Discovery] All unfiltered endpoints: <private>
+2026-11-21 04:19:44.456 Df sharingd[543:80a0] [com.apple.sharing:AirDropNW.Discovery] Returning validated endpoints: <private>
+2026-11-21 04:19:44.456 Df sharingd[543:80a0] [com.apple.sharing:AirDropNW.Discovery] All unfiltered endpoints: <private>
+2026-11-21 04:19:44.456 Df sharingd[543:80a0] [com.apple.sharing:AirDropNW.Discovery] Returning validated endpoints: <private>
+2026-11-21 04:19:44.457 Df sharingd[543:1023] [com.apple.sharing:AirDropNW.Discovery] Starting classroom browser
+2026-11-21 04:19:44.457 Df sharingd[543:80a0] [com.apple.sharing:AirDropNW] Becoming presenter for connectionID <private>
+2026-11-21 04:19:44.459 Df sharingd[543:802f] [com.apple.sharing:AirDropNW.Discovery.Bonjour] Service names to discover <private>
+2026-11-21 04:19:44.459 Df sharingd[543:802f] [com.apple.sharing:AirDropNW.Discovery.Bonjour] Current service name timeouts <private>
+2026-11-21 04:19:44.468 Df sharingd[543:80e7] [com.apple.sharing:AirDropNW.Discovery] Endpoints discovered <private>
+2026-11-21 04:19:44.468 Df sharingd[543:80e7] [com.apple.sharing:AirDropNW.Discovery] Endpoint discovered <private>
+2026-11-21 04:19:44.469 Df sharingd[543:80e7] [com.apple.sharing:AirDropNW.Discovery] Adding discovered endpoint: <private>
+2026-11-21 04:19:44.471 Df sharingd[543:80e7] [com.apple.sharing:AirDropNW.Discovery] DiscoveredDevice Updated <private> [<private>] -> [<private>]
+2026-11-21 04:19:44.471 Df sharingd[543:80e7] [com.apple.sharing:AirDropNW.Discovery] Removing duplicate/stale endpoint <private>
+2026-11-21 04:19:44.478 Df sharingd[543:80e7] [com.apple.sharing:AirDropNW.Discovery] All unfiltered endpoints: <private>
+2026-11-21 04:19:44.478 Df sharingd[543:80e7] [com.apple.sharing:AirDropNW.Discovery] Returning validated endpoints: <private>
+2026-11-21 04:19:44.478 Df sharingd[543:80e7] [com.apple.sharing:AirDropNW.Discovery] All unfiltered endpoints: <private>
+2026-11-21 04:19:44.478 Df sharingd[543:80e7] [com.apple.sharing:AirDropNW.Discovery] Returning validated endpoints: <private>
+2026-11-21 04:19:44.485 Df sharingd[543:1023] [com.apple.sharing:AirDropNW] Updating browse results for client <private> - bundleID <private> - pid <private> - startTime <private>
+2026-11-21 04:19:44.485 Df sharingd[543:1023] [com.apple.sharing:AirDropNW] Updated browse client <private> - endpoints <private>
+2026-11-21 04:19:44.485 Df sharingd[543:1023] [com.apple.sharing:AirDropNW] Updating browse results for client <private> - bundleID <private> - pid <private> - startTime <private>
+2026-11-21 04:19:44.485 Df sharingd[543:1023] [com.apple.sharing:AirDropNW] Updated browse client <private> - endpoints <private>
+2026-11-21 04:19:44.495 Df sharingd[543:80e3] [com.apple.sharing:AirDropNW.BLE] Starting advertisement for AirDrop <private>
+2026-11-21 04:19:44.496 Df sharingd[543:80e3] [com.apple.sharing:AirDropNW.BLE] Starting to advertise for <private>
+2026-11-21 04:19:44.499 Df sharingd[543:80e3] [com.apple.sharing:AirDropNW.BLE] Started advertising for <private>
+2026-11-21 04:19:48.216 Df sharingd[543:80e8] [com.apple.sharing:AirDropNW.Discovery] Endpoints discovered <private>
+2026-11-21 04:19:48.216 Df sharingd[543:80e8] [com.apple.sharing:AirDropNW.Discovery] Endpoint disappeared <private>
+2026-11-21 04:19:48.216 Df sharingd[543:80e8] [com.apple.sharing:AirDropNW.Discovery] Removing discovered endpoint: <private>
+2026-11-21 04:19:48.217 Df sharingd[543:80e8] [com.apple.sharing:AirDropNW.Discovery] Endpoint discovered <private>
+2026-11-21 04:19:48.217 Df sharingd[543:80e8] [com.apple.sharing:AirDropNW.Discovery] Adding discovered endpoint: <private>
+2026-11-21 04:19:48.217 Df sharingd[543:80e8] [com.apple.sharing:AirDropNW.Discovery] DiscoveredDevice Updated <private> [<private>] -> [<private>]
+2026-11-21 04:19:48.217 Df sharingd[543:80e8] [com.apple.sharing:AirDropNW.Discovery] Removing duplicate/stale endpoint <private>
+2026-11-21 04:19:48.217 Df sharingd[543:80e8] [com.apple.sharing:AirDropNW.Discovery] All unfiltered endpoints: <private>
+2026-11-21 04:19:48.217 Df sharingd[543:80e8] [com.apple.sharing:AirDropNW.Discovery] Returning validated endpoints: <private>
+2026-11-21 04:19:48.217 Df sharingd[543:80e8] [com.apple.sharing:AirDropNW.Discovery] All unfiltered endpoints: <private>
+2026-11-21 04:19:48.217 Df sharingd[543:80e8] [com.apple.sharing:AirDropNW.Discovery] Returning validated endpoints: <private>
+2026-11-21 04:19:48.218 Df sharingd[543:1023] [com.apple.sharing:AirDropNW] Updating browse results for client <private> - bundleID <private> - pid <private> - startTime <private>
+2026-11-21 04:19:48.218 Df sharingd[543:1023] [com.apple.sharing:AirDropNW] Updated browse client <private> - endpoints <private>
+2026-11-21 04:20:06.499 Df sharingd[543:80e7] [com.apple.sharing:AirDropNW.BLE] Invalidating <private> advertiser
+2026-11-21 04:20:06.499 Df sharingd[543:80e7] [com.apple.sharing:AirDropNW.BLE] Changing advertisement rate to default on <private> advertiser
+2026-11-21 04:20:06.499 Df sharingd[543:80e7] [com.apple.sharing:AirDropNW.BLE] Starting to advertise for <private>
+2026-11-21 04:20:06.500 Df sharingd[543:80e7] [com.apple.sharing:AirDropNW.BLE] Started advertising for <private>
+2026-11-21 04:20:43.289 Df sharingd[543:81f2] [com.apple.sharing:AirDropNW.Discovery] Endpoints discovered <private>
+2026-11-21 04:20:43.289 Df sharingd[543:81f2] [com.apple.sharing:AirDropNW.Discovery] Endpoint updated <private>
+2026-11-21 04:20:43.289 Df sharingd[543:81f2] [com.apple.sharing:AirDropNW.Discovery] Updating discovered endpoint: <private>
+2026-11-21 04:20:43.289 Df sharingd[543:81f2] [com.apple.sharing:AirDropNW.Discovery] Removing duplicate/stale endpoint <private>
+2026-11-21 04:20:43.290 Df sharingd[543:81f2] [com.apple.sharing:AirDropNW.Discovery] All unfiltered endpoints: <private>
+2026-11-21 04:20:43.290 Df sharingd[543:81f2] [com.apple.sharing:AirDropNW.Discovery] Returning validated endpoints: <private>
+2026-11-21 04:20:43.290 Df sharingd[543:81f2] [com.apple.sharing:AirDropNW.Discovery] All unfiltered endpoints: <private>
+2026-11-21 04:20:43.290 Df sharingd[543:81f2] [com.apple.sharing:AirDropNW.Discovery] Returning validated endpoints: <private>
+2026-11-21 04:20:43.290 Df sharingd[543:1023] [com.apple.sharing:AirDropNW] Updating browse results for client <private> - bundleID <private> - pid <private> - startTime <private>
+2026-11-21 04:20:43.290 Df sharingd[543:1023] [com.apple.sharing:AirDropNW] Updated browse client <private> - endpoints <private>
+2026-11-21 04:20:58.001 Df sharingd[543:83aa] [com.apple.sharing:AirDropNW.Discovery] Endpoints discovered <private>
+2026-11-21 04:20:58.001 Df sharingd[543:83aa] [com.apple.sharing:AirDropNW.Discovery] Endpoint updated <private>
+2026-11-21 04:20:58.001 Df sharingd[543:83aa] [com.apple.sharing:AirDropNW.Discovery] Updating discovered endpoint: <private>
+2026-11-21 04:20:58.001 Df sharingd[543:83aa] [com.apple.sharing:AirDropNW.Discovery] Removing duplicate/stale endpoint <private>
+2026-11-21 04:20:58.002 Df sharingd[543:83aa] [com.apple.sharing:AirDropNW.Discovery] All unfiltered endpoints: <private>
+2026-11-21 04:20:58.002 Df sharingd[543:83aa] [com.apple.sharing:AirDropNW.Discovery] Returning validated endpoints: <private>
+2026-11-21 04:20:58.002 Df sharingd[543:83aa] [com.apple.sharing:AirDropNW.Discovery] All unfiltered endpoints: <private>
+2026-11-21 04:20:58.002 Df sharingd[543:83aa] [com.apple.sharing:AirDropNW.Discovery] Returning validated endpoints: <private>
+2026-11-21 04:20:58.002 Df sharingd[543:1023] [com.apple.sharing:AirDropNW] Updating browse results for client <private> - bundleID <private> - pid <private> - startTime <private>
+2026-11-21 04:20:58.002 Df sharingd[543:1023] [com.apple.sharing:AirDropNW] Updated browse client <private> - endpoints <private>
+2026-11-21 04:21:14.353 Df sharingd[543:8474] [com.apple.sharing:AirDropNW] Becoming presenter for connectionID <private>
+2026-11-21 04:21:14.353 Df sharingd[543:8474] [com.apple.sharing:AirDropNW] Presenter already exists, becoming first presenter
+2026-11-21 04:21:15.557 Df sharingd[543:1023] [com.apple.sharing:AirDropNW] AirDrop browse stop handler called
+2026-11-21 04:21:15.557 Df sharingd[543:1023] [com.apple.sharing:AirDropNW] Removing AirDrop agent client <private>
+2026-11-21 04:21:15.557 Df sharingd[543:8474] [com.apple.sharing:AirDropNW.Discovery] Removing AirDrop browse client <private> for session <private>
+2026-11-21 04:21:15.557 Df sharingd[543:8474] [com.apple.sharing:AirDropNW.Discovery] No AirDrop browse clients present, stopping all browsing
+2026-11-21 04:21:15.557 Df sharingd[543:8474] [com.apple.sharing:AirDropNW.Discovery] Stopping SDAirDropEndpointService
+2026-11-21 04:21:15.558 Df sharingd[543:847e] [com.apple.sharing:AirDropNW.Discovery.AppService] AirDrop application service browser cancelled
+2026-11-21 04:21:15.558 Df sharingd[543:8474] [com.apple.sharing:AirDropNW.Discovery] All unfiltered endpoints: <private>
+2026-11-21 04:21:15.558 Df sharingd[543:8474] [com.apple.sharing:AirDropNW.Discovery] Returning validated endpoints: <private>
+2026-11-21 04:21:15.558 Df sharingd[543:8474] [com.apple.sharing:AirDropNW.Discovery] All unfiltered endpoints: <private>
+2026-11-21 04:21:15.558 Df sharingd[543:847e] [com.apple.sharing:AirDropNW.Discovery.Bonjour] AirDrop bonjour browser cancelled
+2026-11-21 04:21:15.558 Df sharingd[543:8474] [com.apple.sharing:AirDropNW.Discovery] Returning validated endpoints: <private>
+2026-11-21 04:21:15.558 Df sharingd[543:8474] [com.apple.sharing:AirDropNW.Discovery] Rolled service sessionID with new ID <private>
+2026-11-21 04:21:15.559 Df sharingd[543:83f6] [com.apple.sharing:AirDropNW.BLE] Invalidating <private> advertiser
+2026-11-21 04:21:15.668 Df sharingd[543:83f6] [com.apple.sharing:AirDropNW] Removing AirDrop Client <private>
+2026-11-21 04:21:15.669 Df sharingd[543:83f6] [com.apple.sharing:AirDropNW] SDAirDropNearFieldService: Requested stop active nearby sharing discovery for client: <private>
+2026-11-21 04:21:15.676 Df sharingd[543:8474] [com.apple.sharing:AirDropNW] Resigning presenter for connectionID <private>
+2026-11-21 04:21:15.676 Df sharingd[543:83f6] [com.apple.sharing:AirDropNW] Resigning presenter for connectionID <private>
+2026-11-21 04:21:15.676 E  sharingd[543:83f6] [com.apple.sharing:AirDropNW] No existing transfer presenter for connectionID <private>
+2026-11-21 04:21:15.692 Df sharingd[543:83f6] [com.apple.sharing:AirDropNW] Removing AirDrop Client <private>
+2026-11-21 04:21:15.692 Df sharingd[543:83f6] [com.apple.sharing:AirDropNW] SDAirDropNearFieldService: Requested stop active nearby sharing discovery for client: <private>
+2026-11-21 04:21:21.398 Df sharingd[543:8474] [com.apple.sharing:AirDropNW] New AirDrop Client <private>
+2026-11-21 04:21:21.442 Df sharingd[543:1023] [com.apple.sharing:AirDropNW] AirDrop browse start handler called
+2026-11-21 04:21:21.442 Df sharingd[543:1023] [com.apple.sharing:AirDropNW] Created AirDrop agent client <private>
+2026-11-21 04:21:21.443 Df sharingd[543:8474] [com.apple.sharing:AirDropNW.Discovery] Adding AirDrop browse client <private> for session <private>
+2026-11-21 04:21:21.443 Df sharingd[543:8474] [com.apple.sharing:AirDropNW.Discovery] Starting application service browser
+2026-11-21 04:21:21.445 Df sharingd[543:8474] [com.apple.sharing:AirDropNW] Returning cached AirDropID <private>
+2026-11-21 04:21:21.445 Df sharingd[543:8474] [com.apple.sharing:AirDropNW.Discovery] Starting bonjour browser
+2026-11-21 04:21:21.459 Df sharingd[543:83f6] [com.apple.sharing:AirDropNW] New AirDrop Client <private>
+2026-11-21 04:21:21.462 Df sharingd[543:84c9] [com.apple.sharing:AirDropNW.Discovery.AppService] AirDrop application service browser ready
+2026-11-21 04:21:21.466 Df sharingd[543:8474] [com.apple.sharing:AirDropNW.Discovery] All unfiltered endpoints: <private>
+2026-11-21 04:21:21.466 Df sharingd[543:8474] [com.apple.sharing:AirDropNW.Discovery] Returning validated endpoints: <private>
+2026-11-21 04:21:21.466 Df sharingd[543:8474] [com.apple.sharing:AirDropNW.Discovery] All unfiltered endpoints: <private>
+2026-11-21 04:21:21.466 Df sharingd[543:8474] [com.apple.sharing:AirDropNW.Discovery] Returning validated endpoints: <private>
+2026-11-21 04:21:21.466 Df sharingd[543:8474] [com.apple.sharing:AirDropNW] Becoming presenter for connectionID <private>
+2026-11-21 04:21:21.467 Df sharingd[543:83f6] [com.apple.sharing:AirDropNW.Discovery.Bonjour] Service names to discover <private>
+2026-11-21 04:21:21.467 Df sharingd[543:83f6] [com.apple.sharing:AirDropNW.Discovery.Bonjour] Current service name timeouts <private>
+2026-11-21 04:21:21.469 Df sharingd[543:8474] [com.apple.sharing:AirDropNW.Discovery.Bonjour] AirDrop bonjour browser ready
+2026-11-21 04:21:21.470 Df sharingd[543:1023] [com.apple.sharing:AirDropNW.Discovery] Starting classroom browser
+2026-11-21 04:21:21.471 Df sharingd[543:1023] [com.apple.sharing:AirDropNW] Updating browse results for client <private> - bundleID <private> - pid <private> - startTime <private>
+2026-11-21 04:21:21.472 Df sharingd[543:1023] [com.apple.sharing:AirDropNW] Updated browse client <private> - endpoints <private>
+2026-11-21 04:21:21.475 Df sharingd[543:83f6] [com.apple.sharing:AirDropNW.Discovery] Endpoints discovered <private>
+2026-11-21 04:21:21.475 Df sharingd[543:83f6] [com.apple.sharing:AirDropNW.Discovery] Endpoint discovered <private>
+2026-11-21 04:21:21.476 Df sharingd[543:83f6] [com.apple.sharing:AirDropNW.Discovery] Adding discovered endpoint: <private>
+2026-11-21 04:21:21.476 Df sharingd[543:83f6] [com.apple.sharing:AirDropNW.Discovery] DiscoveredDevice Updated <private> [<private>] -> [<private>]
+2026-11-21 04:21:21.476 Df sharingd[543:83f6] [com.apple.sharing:AirDropNW.Discovery] Removing duplicate/stale endpoint <private>
+2026-11-21 04:21:21.477 Df sharingd[543:83f6] [com.apple.sharing:AirDropNW.Discovery] All unfiltered endpoints: <private>
+2026-11-21 04:21:21.477 Df sharingd[543:83f6] [com.apple.sharing:AirDropNW.Discovery] Returning validated endpoints: <private>
+2026-11-21 04:21:21.478 Df sharingd[543:83f6] [com.apple.sharing:AirDropNW.Discovery] All unfiltered endpoints: <private>
+2026-11-21 04:21:21.478 Df sharingd[543:83f6] [com.apple.sharing:AirDropNW.Discovery] Returning validated endpoints: <private>
+2026-11-21 04:21:21.479 Df sharingd[543:1023] [com.apple.sharing:AirDropNW] Updating browse results for client <private> - bundleID <private> - pid <private> - startTime <private>
+2026-11-21 04:21:21.479 Df sharingd[543:1023] [com.apple.sharing:AirDropNW] Updated browse client <private> - endpoints <private>
+2026-11-21 04:21:21.525 Df sharingd[543:83f6] [com.apple.sharing:AirDropNW.BLE] Starting advertisement for AirDrop <private>
+2026-11-21 04:21:21.526 Df sharingd[543:83f6] [com.apple.sharing:AirDropNW.BLE] Starting to advertise for <private>
+2026-11-21 04:21:21.531 Df sharingd[543:83f6] [com.apple.sharing:AirDropNW.BLE] Started advertising for <private>
+2026-11-21 04:21:24.716 Df sharingd[543:84c9] [com.apple.sharing:AirDropNW.Discovery] Endpoints discovered <private>
+2026-11-21 04:21:24.717 Df sharingd[543:84c9] [com.apple.sharing:AirDropNW.Discovery] Endpoint updated <private>
+2026-11-21 04:21:24.719 Df sharingd[543:84c9] [com.apple.sharing:AirDropNW.Discovery] Updating discovered endpoint: <private>
+2026-11-21 04:21:24.719 Df sharingd[543:84c9] [com.apple.sharing:AirDropNW.Discovery] Removing duplicate/stale endpoint <private>
+2026-11-21 04:21:24.723 Df sharingd[543:84c9] [com.apple.sharing:AirDropNW.Discovery] All unfiltered endpoints: <private>
+2026-11-21 04:21:24.723 Df sharingd[543:84c9] [com.apple.sharing:AirDropNW.Discovery] Returning validated endpoints: <private>
+2026-11-21 04:21:24.724 Df sharingd[543:84c9] [com.apple.sharing:AirDropNW.Discovery] All unfiltered endpoints: <private>
+2026-11-21 04:21:24.724 Df sharingd[543:84c9] [com.apple.sharing:AirDropNW.Discovery] Returning validated endpoints: <private>
+2026-11-21 04:21:24.724 Df sharingd[543:1023] [com.apple.sharing:AirDropNW] Updating browse results for client <private> - bundleID <private> - pid <private> - startTime <private>
+2026-11-21 04:21:24.724 Df sharingd[543:1023] [com.apple.sharing:AirDropNW] Updated browse client <private> - endpoints <private>
+2026-11-21 04:21:27.102 Df sharingd[543:83f6] [com.apple.sharing:AirDropNW] Starting send to <private>
+2026-11-21 04:21:27.102 Df sharingd[543:83f6] [com.apple.sharing:AirDropNW.Discovery] Adding transferring endpointID: <private>
+2026-11-21 04:21:27.102 Df sharingd[543:83f6] [com.apple.sharing:AirDrop.41213FE9] Send StateMachine START <private> {initialEndpoints: <private>}
+2026-11-21 04:21:27.104 Df sharingd[543:84e7] [com.apple.sharing:AirDropNW] SDAirDropSendService.transfers ADD {id: <private>}
+2026-11-21 04:21:27.113 Df sharingd[543:84e6] [com.apple.sharing:AirDropNW] SDAirDropSendService.transfers UPDATE {id: <private>, state: <private>}
+2026-11-21 04:21:27.114 Df sharingd[543:84e6] [com.apple.sharing:AirDropNW] SDAirDropSendService.transfers UPDATE {id: <private>, state: <private>}
+2026-11-21 04:21:27.114 Df sharingd[543:84e6] [com.apple.sharing:AirDropNW] Send transfers updates in daemon: <private>
+2026-11-21 04:21:27.116 Df sharingd[543:84c9] [com.apple.sharing:AirDropNW] Send transfers updates in daemon: <private>
+2026-11-21 04:21:27.125 Df sharingd[543:84e7] [com.apple.sharing:AirDrop.41213FE9] Send StateMachine UserSafety SKIP {userSafetyMode: <private>}
+2026-11-21 04:21:27.126 Df sharingd[543:84e7] [com.apple.sharing:AirDrop.41213FE9] Send StateMachine ASK START
+2026-11-21 04:21:27.128 Df sharingd[543:83f6] [com.apple.sharing:AirDropNW] SDAirDropSendService.transfers UPDATE {id: <private>, state: <private>}
+2026-11-21 04:21:27.128 Df sharingd[543:83f6] [com.apple.sharing:AirDropNW] Send transfers updates in daemon: <private>
+2026-11-21 04:21:27.130 Df sharingd[543:83f6] [com.apple.sharing:AirDropNWClient] Issued sandbox token for url <private>
+2026-11-21 04:21:27.131 Df sharingd[543:83f6] [com.apple.sharing:AirDropNW] Converting media items for endpoint <private> from requestSource <private>
+2026-11-21 04:21:27.132 Df sharingd[543:83f6] [com.apple.sharing:AirDropNWClient] Issued sandbox token for url <private>
+2026-11-21 04:21:27.132 Df sharingd[543:83f6] [com.apple.sharing:AirDropNW] Conversion of media items for endpoint <private> returned map of conversion needed: <private>
+2026-11-21 04:21:27.133 Df sharingd[543:83f6] [com.apple.sharing:AirDropNW] Sending HELLO request
+2026-11-21 04:21:27.133 Df sharingd[543:84e7] [com.apple.sharing:AirDropNW] Creating new AirDrop connection
+2026-11-21 04:21:27.142 Df sharingd[543:84e7] [com.apple.sharing:AirDropNW] Starting connection <private>
+2026-11-21 04:21:27.159 Df sharingd[543:84ea] [com.apple.sharing:AirDropNW] Preparing transfer connection <private>
+2026-11-21 04:21:27.383 Df sharingd[543:84ea] [com.apple.sharing:AirDropNW] Becoming presenter for connectionID <private>
+2026-11-21 04:21:27.383 Df sharingd[543:84ea] [com.apple.sharing:AirDropNW] Presenter already exists, becoming first presenter
+2026-11-21 04:21:29.439 Df sharingd[543:83f6] [com.apple.sharing:AirDropNW] Transfer connection ready <private>
+2026-11-21 04:21:29.443 Df sharingd[543:83f6] [com.apple.sharing:AirDropNW] RSSI Info <private>: <private>
+2026-11-21 04:21:29.491 Df sharingd[543:84e8] [com.apple.sharing:AirDropNW] Received HELLO response {response: <private>}
+2026-11-21 04:21:29.492 Df sharingd[543:84e8] [com.apple.sharing:AirDropNW] Adding URL items (count=<private>) to request: <mask.hash: 'cnSmVFWFBbf/zr2et0XMsA=='>
+2026-11-21 04:21:29.494 Df sharingd[543:84e8] [com.apple.sharing:AirDropNW] Adding file items (count=<private>) to request: <mask.hash: 'FWPJYiN8hU9c1KfXgvf0aw=='>
+2026-11-21 04:21:29.494 Df sharingd[543:84e8] [com.apple.sharing:AirDropNW] Adding preview data to request <private>
+2026-11-21 04:21:29.494 Df sharingd[543:84e8] [com.apple.sharing:AirDropNW] Sending ASK request
+2026-11-21 04:21:29.495 Df sharingd[543:84e8] [com.apple.sharing:AirDropNW] Sending UPLOAD request <private>
+2026-11-21 04:21:29.495 Df sharingd[543:84e7] [com.apple.sharing:AirDropNW] Creating new AirDrop connection from existing <private>
+2026-11-21 04:21:29.495 Df sharingd[543:84e7] [com.apple.sharing:AirDropNW] Starting connection <private>
+2026-11-21 04:21:29.495 Df sharingd[543:84e7] [com.apple.sharing:AirDropNWClient] Issued sandbox token for url <private>
+2026-11-21 04:21:29.496 Df sharingd[543:84e7] [com.apple.sharing:AirDropNW] Creating new AirDrop connection from existing <private>
+2026-11-21 04:21:29.496 Df sharingd[543:84e7] [com.apple.sharing:AirDropNW] Starting connection <private>
+2026-11-21 04:21:29.497 Df sharingd[543:84e7] [com.apple.sharing:AirDropNW] Passing real URLS to zipper <private>
+2026-11-21 04:21:29.498 Df sharingd[543:84e8] [com.apple.sharing:AirDropNW] Starting Send Compression Adapter
+2026-11-21 04:21:29.498 Df sharingd[543:84e7] [com.apple.sharing:AirDropNW] Preparing transfer connection <private>
+2026-11-21 04:21:29.498 Df sharingd[543:84e7] [com.apple.sharing:AirDropNW] Transfer connection ready <private>
+2026-11-21 04:21:29.500 Df sharingd[543:84e7] [com.apple.sharing:AirDropNW] RSSI Info <private>: <private>
+2026-11-21 04:21:29.500 Df sharingd[543:84e7] [com.apple.sharing:AirDropNW] Preparing transfer connection <private>
+2026-11-21 04:21:29.500 Df sharingd[543:84e7] [com.apple.sharing:AirDropNW] Transfer connection ready <private>
+2026-11-21 04:21:29.502 Df sharingd[543:84e7] [com.apple.sharing:AirDropNW] RSSI Info <private>: <private>
+2026-11-21 04:21:29.514 Df sharingd[543:84e7] [com.apple.sharing:AirDropNW] Zipper Update: <private>
+2026-11-21 04:21:29.515 Df sharingd[543:84e7] [com.apple.sharing:AirDropNW] Zipper State Update: <private>
+2026-11-21 04:21:29.515 Df sharingd[543:84e7] [com.apple.sharing:AirDropNW.IDS] No current pseudonym to load
+2026-11-21 04:21:29.515 Df sharingd[543:84e7] [com.apple.sharing:AirDropNW.IDS] Pseudonym is not set
+2026-11-21 04:21:29.515 E  sharingd[543:84e7] [com.apple.sharing:AirDropNW.IDS] Pseudonym not present for request
+2026-11-21 04:21:29.515 E  sharingd[543:84e7] [com.apple.sharing:AirDropNW.IDS] Pseudonym service does not have an active IDS account
+2026-11-21 04:21:29.515 E  sharingd[543:84e7] [com.apple.sharing:AirDropNW.IDS] Pseudonym service does not have an active IDS account push token
+2026-11-21 04:21:29.516 Df sharingd[543:84e7] [com.apple.sharing:AirDropNW] Sent Initial UPLOAD Request
+2026-11-21 04:21:29.516 Df sharingd[543:84e7] [com.apple.sharing:AirDropNW] Send compression adapter compressing data
+2026-11-21 04:21:29.517 Df sharingd[543:84ea] [com.apple.sharing:AirDropNW] Zipper Update: <private>
+2026-11-21 04:21:29.518 Df sharingd[543:84e8] [com.apple.sharing:AirDropNW] Zipper State Update: <private>
+2026-11-21 04:21:29.518 Df sharingd[543:84e8] [com.apple.sharing:AirDropNW] Upload progress <private>
+2026-11-21 04:21:29.519 Df sharingd[543:84ea] [com.apple.sharing:AirDropNW] Zipper Update: <private>
+2026-11-21 04:21:29.519 Df sharingd[543:84ea] [com.apple.sharing:AirDropNW] Zipper State Update: <private>
+2026-11-21 04:21:29.519 Df sharingd[543:84ea] [com.apple.sharing:AirDropNW] Upload progress <private>
+2026-11-21 04:21:29.576 Df sharingd[543:84e8] [com.apple.sharing:AirDropNW] Total bytes read <private>
+2026-11-21 04:21:29.576 Df sharingd[543:84e8] [com.apple.sharing:AirDropNW] Finished sending UPLOAD
+2026-11-21 04:21:29.912 Df sharingd[543:84e8] [com.apple.sharing:AirDropNW] Received ASK response {response: <private>}
+2026-11-21 04:21:29.912 Df sharingd[543:84e8] [com.apple.sharing:AirDropNW] Sender extracted IDS session ID <private>, pseudonym: <private>, push token: <private> from ask response
+2026-11-21 04:21:29.912 Df sharingd[543:84e8] [com.apple.sharing:AirDropNW] Setting Internet fallback endpoint with alias: <private>
+2026-11-21 04:21:29.912 Df sharingd[543:84e8] [com.apple.sharing:AirDrop.41213FE9] Send StateMachine ASK END {response: <private>}
+2026-11-21 04:21:29.912 Df sharingd[543:84e8] [com.apple.sharing:AirDrop.41213FE9] Send StateMachine UPLOAD START
+2026-11-21 04:21:29.913 Df sharingd[543:84e7] [com.apple.sharing:AirDropNW] SDAirDropSendService.transfers UPDATE {id: <private>, state: <private>}
+2026-11-21 04:21:29.918 Df sharingd[543:84e7] [com.apple.sharing:AirDropNW] SDAirDropSendService.transfers UPDATE {id: <private>, state: <private>}
+2026-11-21 04:21:29.919 Df sharingd[543:84ea] [com.apple.sharing:AirDropNW] SDAirDropSendService.transfers UPDATE {id: <private>, state: <private>}
+2026-11-21 04:21:29.919 Df sharingd[543:84ea] [com.apple.sharing:AirDropNW] SDAirDropSendService.transfers UPDATE {id: <private>, state: <private>}
+2026-11-21 04:21:29.919 Df sharingd[543:84ea] [com.apple.sharing:AirDropNW] Send transfers updates in daemon: <private>
+2026-11-21 04:21:29.920 Df sharingd[543:84ea] [com.apple.sharing:AirDropNW] Send transfers updates in daemon: <private>
+2026-11-21 04:21:30.466 Df sharingd[543:84ea] [com.apple.sharing:AirDropNW] Zipper Update: <private>
+2026-11-21 04:21:30.466 Df sharingd[543:84ea] [com.apple.sharing:AirDropNW] Zipper State Update: <private>
+2026-11-21 04:21:30.466 Df sharingd[543:84ea] [com.apple.sharing:AirDropNW] Compression finished
+2026-11-21 04:21:30.877 Df sharingd[543:84ea] [com.apple.sharing:AirDropNW] Received UPLOAD response
+2026-11-21 04:21:30.877 Df sharingd[543:84ea] [com.apple.sharing:AirDropNW] Finished reading compressed data
+2026-11-21 04:21:30.878 Df sharingd[543:84e8] [com.apple.sharing:AirDrop.41213FE9] Send StateMachine UPLOAD END
+2026-11-21 04:21:30.878 Df sharingd[543:84e8] [com.apple.sharing:AirDropNW] Finish send connection to endpoint <private>
+2026-11-21 04:21:30.878 Df sharingd[543:84e8] [com.apple.sharing:AirDropNW] Cancelling HELLO connection <private>
+2026-11-21 04:21:30.878 Df sharingd[543:84e8] [com.apple.sharing:AirDropNW] Cancelling ASK connection <private>
+2026-11-21 04:21:30.878 Df sharingd[543:84e8] [com.apple.sharing:AirDropNW] Cancelling UPLOAD connection <private>
+2026-11-21 04:21:30.878 Df sharingd[543:84e8] [com.apple.sharing:AirDrop.41213FE9] Send StateMachine CONTACTS SKIPPED - Not needed {senderContact: <mask.hash: 'UAM5Ar/om2mvvUaSgeiqFg=='>, alwaysExchangeContacts: <private>, type: <private>}
+2026-11-21 04:21:30.881 Df sharingd[543:84e8] [com.apple.sharing:AirDropNW] Performance: <private>
+2026-11-21 04:21:30.881 Df sharingd[543:84e7] [com.apple.sharing:AirDropNW] SDAirDropSendService.transfers UPDATE {id: <private>, state: <private>}
+2026-11-21 04:21:30.881 Df sharingd[543:84e7] [com.apple.sharing:AirDropNW.Discovery] Keeping browsers alive, browse client still present
+2026-11-21 04:21:30.881 Df sharingd[543:83f6] [com.apple.sharing:AirDropNW] Stopping Send Compression Adapter
+2026-11-21 04:21:30.881 Df sharingd[543:84e7] [com.apple.sharing:AirDropNW] Finish send connection to endpoint <private>
+2026-11-21 04:21:30.881 Df sharingd[543:84e7] [com.apple.sharing:AirDrop.41213FE9] Send StateMachine END <private>
+2026-11-21 04:21:30.881 Df sharingd[543:84e8] [com.apple.sharing:AirDropNW] SDAirDropSendService.transfers UPDATE {id: <private>, state: <private>}
+2026-11-21 04:21:30.881 Df sharingd[543:84e8] [com.apple.sharing:AirDropNW] Stopping Send Compression Adapter
+2026-11-21 04:21:30.882 Df sharingd[543:84e7] [com.apple.sharing:AirDropNW] SDAirDropSendService.transfers UPDATE {id: <private>, state: <private>}
+2026-11-21 04:21:30.882 Df sharingd[543:84e7] [com.apple.sharing:AirDropNW] SDAirDropSendService.transfers REMOVE {id: <private>}
+2026-11-21 04:21:30.882 Df sharingd[543:84e7] [com.apple.sharing:AirDropNW.Discovery] Removing transferring endpointID: <private>
+2026-11-21 04:21:30.882 Df sharingd[543:84e7] [com.apple.sharing:AirDropNW.Discovery] Keeping browsers alive, browse client still present
+2026-11-21 04:21:30.882 Df sharingd[543:84e7] [com.apple.sharing:AirDropNW] Transfer connection invalidated <private>
+2026-11-21 04:21:30.882 Df sharingd[543:84e8] [com.apple.sharing:AirDropNW] Send transfers updates in daemon: <private>
+2026-11-21 04:21:30.882 Df sharingd[543:84ea] [com.apple.sharing:AirDropNW] Send transfers updates in daemon: <private>
+2026-11-21 04:21:43.531 Df sharingd[543:84e8] [com.apple.sharing:AirDropNW.BLE] Invalidating <private> advertiser
+2026-11-21 04:21:43.531 Df sharingd[543:84e8] [com.apple.sharing:AirDropNW.BLE] Changing advertisement rate to default on <private> advertiser
+2026-11-21 04:21:43.531 Df sharingd[543:84e8] [com.apple.sharing:AirDropNW.BLE] Starting to advertise for <private>
+2026-11-21 04:21:43.533 Df sharingd[543:84e8] [com.apple.sharing:AirDropNW.BLE] Started advertising for <private>
