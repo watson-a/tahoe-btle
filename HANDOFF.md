@@ -74,8 +74,8 @@ Tahoe will become the main system, since Sequoia's security updates are expected
 ## Background: what's already done
 
 - **AirDrop's Wi-Fi side works on both systems.** It is a local port of ForbiddenItlwm's AirDrop (AWDL) support to the older `iwm` driver family:
-  - code: `~/repos/ForbiddenItlwm`, branch `iwm-awdl-3168`, commit `15cf44b`, not pushed;
-  - full report: `~/repos/intel-3168/REPORT.md`.
+  - code: `~/repos/hackintosh/airdrop-wifi/ForbiddenItlwm-3168`, branch `iwm-awdl-3168`, commit `15cf44b`, not pushed;
+  - full report: `~/repos/hackintosh/airdrop-wifi/REPORT.md`.
 - **On Sequoia 15.8.3,** AirDrop works in both directions at about 2 MB/s, with Wi-Fi on the 5 GHz network (channel 149).
 - **On Tahoe 26.7.3,** the same port runs (`build-tahoe/`, loaded as `ForbiddenItlwm-Tahoe.kext`). Its listener is healthy on channel 149, and the Mac lists the iPhone.
 
@@ -113,7 +113,7 @@ Tahoe will become the main system, since Sequoia's security updates are expected
   - `bluetoothd-26.7.3-25G342`: sha256 `6d6931c0…`, x86_64 + arm64e, 23.6 MB;
   - `bluetoothd-15.8.3-24H241`: sha256 `e87fe254…`, from the Sequoia volume (readable from Tahoe at `/Volumes/Macintosh HD/usr/sbin/bluetoothd`).
 - **Both contain the same advertiser strings:** `LeBroadcaster.mm::stackDidStart() -- status = OI_OK …`, the `!= OI_OK` variant, `LE_InitMultipleAdvertising failed with status %!` and `Reading Legacy controller LE Advertising TX Power`. So the code that picks the advertising route changed between the versions, not the feature itself.
-- **BTLEAdvFixup's notes** (`~/repos/ForbiddenItlwm/BTLEAdvFixup/BTLEAdvPatches.hpp`) describe the same symptom on newer Intel cards: "bluetoothd asks a controller about extended advertising and scanning only after chip-family checks that a third-party controller fails. LE_InitMultipleAdvertising then has no working route, so LE advertising never starts."
+- **BTLEAdvFixup's notes** (`~/repos/hackintosh/airdrop-wifi/ForbiddenItlwm-3168/BTLEAdvFixup/BTLEAdvPatches.hpp`) describe the same symptom on newer Intel cards: "bluetoothd asks a controller about extended advertising and scanning only after chip-family checks that a third-party controller fails. LE_InitMultipleAdvertising then has no working route, so LE advertising never starts."
   - Its fix patches bluetoothd in memory to take the *extended* route, which needs Bluetooth 5 commands this controller lacks.
   - Its patterns already match 25G342, and its Lilu page hook and HCI hook are a working template for either route below.
 - **Checked 2026-11-21, and wrong:** Sequoia's bluetoothd logs `stackDidStart() -- status = 0x0098` on this chip too; its sends work without LE advertising. See "Sequoia check".
@@ -139,10 +139,10 @@ Route 1 changes less if the legacy code is still in Tahoe's binary, and route 2 
 | What | Where |
 |---|---|
 | Sequoia 15.8.3 (24H241) | APFS volume "Macintosh HD", booted from the internal EFI (`/Volumes/NO NAME/EFI/OC`): the working AirDrop setup |
-| Tahoe 26.7.3 (25G342) | APFS volume "Macintosh HD Tahoe", booted from the USB stick's EFI, built in `~/repos/Tahoe-EFI` (read its README) |
-| ForbiddenItlwm + BTLEAdvFixup source | `~/repos/ForbiddenItlwm` (`tools/build_btleadv.py --target tahoe`) |
-| IntelBTPatcher build script | `~/repos/Tahoe-EFI/tools/build_intelbtpatcher.py` |
-| Wi-Fi project report | `~/repos/intel-3168/REPORT.md` |
+| Tahoe 26.7.3 (25G342) | APFS volume "Macintosh HD Tahoe", booted from the USB stick's EFI, built in `~/repos/hackintosh/efi/Tahoe-EFI` (read its README) |
+| ForbiddenItlwm + BTLEAdvFixup source | `~/repos/hackintosh/airdrop-wifi/ForbiddenItlwm-3168` (`tools/build_btleadv.py --target tahoe`) |
+| IntelBTPatcher build script | `~/repos/hackintosh/efi/Tahoe-EFI/tools/build_intelbtpatcher.py` |
+| Wi-Fi project report | `~/repos/hackintosh/airdrop-wifi/REPORT.md` |
 | Machine | hackintosh laptop, SMBIOS MacBookPro14,1, OpenCore, SIP `0x803` |
 
 ## Cautions
